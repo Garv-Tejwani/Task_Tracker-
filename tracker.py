@@ -39,29 +39,44 @@ if __name__ == "__main__":
 
     elif command == 'update_status' :
         if len(sys.argv)<3 :
-            print("ERROR : Task Title is Missing.") 
-        Title = sys.argv[2]
+            print("ERROR : Task Id is Missing.") 
+        ID = sys.argv[2]
+        found = False
+        
         cur_list = load_tasks()
         for i in range(len(cur_list)):
-            if Title in i:
-                i["Status"]="Completed"
+            
+            if ID in cur_list[i].values():
+                cur_list[i]["Status"]="Completed"
+                save_tasks(cur_list)
+                found = True
+        if found == False:
+            print("Task does not exist")
+            
+
+        
+
             
     elif command == 'delete':
         if len(sys.argv)<3 :
-            print("ERROR : Task Title is Missing.")
-        Title = sys.argv[2]
+            print("ERROR : Task ID is Missing.")
+        ID = sys.argv[2]
         cur_list = load_tasks()
-        count = 0
+        found = False
         for i in range(len(cur_list)):
-            if count == 1 :
-                print(f"First Instance of Task {Title} deleted successfully")
-            if Title in i:
-                uid = i["Task_ID"]
-                cur_list.remove(uid)
-                count+=1
-        print(f"Task {Title} does not exist") 
+            print(i)
+            if ID in cur_list[i].values():
+                cur_list.pop(i)
+                save_tasks(cur_list)
+                print("deleted successfully")
+                found = True 
+        if found == False:
+            print("Task does not exist")
+            
     elif command == 'view':
         view_list = load_tasks()
+        if not view_list:
+            print("List is empty")
         print(view_list)
 
 
